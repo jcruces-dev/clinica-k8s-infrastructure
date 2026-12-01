@@ -41,7 +41,7 @@ spec:
       containers:
         - name: frontend
           # Imagen del frontend (Nginx).
-          image: ghcr.io/jcruces-dev/frontend-clinica-bp:sha-c73a9e47c9a7c49ae2e8eae13ba9763e7599db75
+          image: ghcr.io/jcruces-dev/frontend-clinica-bp:sha-79cf98a467c9c504e27fda2e1bed3fbd7b8d33ff
           ports:
             - containerPort: 80
             
