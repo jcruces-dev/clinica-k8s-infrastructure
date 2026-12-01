@@ -46,7 +46,7 @@ spec:
               env: prod
       containers:
         - name: backend
-          image: ghcr.io/jcruces-dev/backend-clinica-bp:v1.0.2
+          image: ghcr.io/jcruces-dev/backend-clinica-bp:v1.0.6
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
