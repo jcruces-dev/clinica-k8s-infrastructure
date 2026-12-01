@@ -41,7 +41,7 @@ spec:
       containers:
         - name: backend
           # Imagen del backend (el pipeline de GitOps actualizará este tag).
-          image: ghcr.io/jcruces-dev/backend-clinica-bp-dev:sha-7eefb1396a86303d0107051819cc3b410f1b1c88
+          image: ghcr.io/jcruces-dev/backend-clinica-bp-dev:sha-d5b43c6737b0fa11a537ff0b05a954a7ff8e6502
           ports:
             - containerPort: 8000
 
