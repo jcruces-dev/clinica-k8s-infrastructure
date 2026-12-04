@@ -9,7 +9,7 @@ services:
   # ==============================================================================
   db:
     # Utiliza la imagen oficial de PostgreSQL versión 18.
-    image: postgres:18
+    image: postgres:19
     # Nombre que tendrá el contenedor en el sistema (lo verás en Docker Desktop).
     container_name: postgres_db
     # Carga las variables de entorno (usuario, contraseña, nombre de BD) desde el archivo .env.
