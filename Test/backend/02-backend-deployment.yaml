@@ -35,7 +35,7 @@ spec:
       containers:
         - name: backend
           # Imagen del backend.
-          image: ghcr.io/jcruces-dev/backend-clinica-bp-dev:sha-7015a01836da8b542f78ff48dfa38d975f41a745
+          image: ghcr.io/jcruces-dev/backend-clinica-bp-dev:sha-7086365309d9458e6d1b43530a58d3ec1f8d3136
           ports:
             - containerPort: 8000
 
