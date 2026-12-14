@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: clinica-cluster-base
+  namespace: argocd
+spec:
+  project: clinica
+  source:
+    repoURL: https://github.com/jcruces-dev/clinica-k8s-infrastructure.git
+    targetRevision: main
+    path: 00-cluster
+    directory:
+      recurse: true
+      exclude: "Cilium/**"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
