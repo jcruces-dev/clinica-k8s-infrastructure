@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/jcruces-dev/clinica-k8s-infrastructure.git
     targetRevision: main
-    path: test
+    path: Test
     directory:
       recurse: true
   destination:
