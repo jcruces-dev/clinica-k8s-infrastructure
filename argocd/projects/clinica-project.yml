@@ -6,7 +6,7 @@ metadata:
 spec:
   description: Proyecto GitOps para el sistema clinico en Kubernetes
   sourceRepos:
-    - https://github.com/jcrucesb/clinica-k8s-infrastructure.git
+    - https://github.com/jcruces-dev/clinica-k8s-infrastructure.git
   destinations:
     - namespace: dev
       server: https://kubernetes.default.svc

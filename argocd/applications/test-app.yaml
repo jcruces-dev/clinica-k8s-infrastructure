@@ -6,7 +6,7 @@ metadata:
 spec:
   project: clinica
   source:
-    repoURL: https://github.com/jcrucesb/clinica-k8s-infrastructure.git
+    repoURL: https://github.com/jcruces-dev/clinica-k8s-infrastructure.git
     targetRevision: main
     path: test
     directory:
