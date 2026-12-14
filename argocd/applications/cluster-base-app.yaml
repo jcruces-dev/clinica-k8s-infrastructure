@@ -1,21 +1,21 @@
-apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: clinica-cluster-base
-  namespace: argocd
-spec:
-  project: clinica
-  source:
-    repoURL: https://github.com/jcruces-dev/clinica-k8s-infrastructure.git
-    targetRevision: main
-    path: 00-cluster
-    directory:
-      recurse: true
-      exclude: "Cilium/**"
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: argocd
-  syncPolicy:
-    automated:
-      prune: false
-      selfHeal: true
+apiVersion: argoproj.io/v1alpha1 # Versión de la API de Argo CD que define este recurso
+kind: Application # Indica que este manifiesto crea una Application de Argo CD
+metadata: # Metadatos de identificación del objeto Application dentro del clúster
+  name: clinica-cluster-base # Nombre con el que aparecerá y se gestionará la app en Argo CD
+  namespace: argocd # Namespace donde vive este recurso Application (donde está instalado Argo CD)
+spec: # Especificación deseada de la aplicación y su comportamiento en GitOps
+  project: clinica # AppProject al que pertenece; define permisos de repos, destinos y recursos
+  source: # Origen en Git desde donde Argo CD lee los manifiestos de Kubernetes
+    repoURL: https://github.com/jcruces-dev/clinica-k8s-infrastructure.git # URL del repositorio Git
+    targetRevision: main # Rama, etiqueta o commit de Git que Argo CD seguirá como fuente de verdad
+    path: 00-cluster # Carpeta dentro del repositorio donde están los manifiestos base del clúster
+    directory: # Opciones para cuando Argo CD interpreta path como un directorio de manifiestos YAML
+      recurse: true # Busca manifiestos también dentro de las subcarpetas de 00-cluster
+      exclude: "Cilium/**" # Ignora la carpeta Cilium y todo su contenido (heredado de bare-metal)
+  destination: # Clúster y namespace de destino donde se aplicarán los recursos desplegados
+    server: https://kubernetes.default.svc # URL del API server del clúster local donde corre Argo CD
+    namespace: argocd # Namespace por defecto donde se crearán los recursos que no indiquen otro namespace
+  syncPolicy: # Política que controla cómo y cuándo Argo CD sincroniza Git con el clúster
+    automated: # Habilita la sincronización automática cuando detecta cambios en targetRevision
+      prune: false # No elimina del clúster los recursos que borres del repositorio en Git
+      selfHeal: true # Si alguien modifica un recurso a mano en el clúster, Argo CD lo revierte al estado de Git

@@ -1,23 +1,23 @@
-apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: clinica-test
-  namespace: argocd
-spec:
-  project: clinica
-  source:
-    repoURL: https://github.com/jcruces-dev/clinica-k8s-infrastructure.git
-    targetRevision: main
-    path: Test
-    directory:
-      recurse: true
-      exclude: "gateway/**"
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: test
-  syncPolicy:
-    automated:
-      prune: false
-      selfHeal: true
-    syncOptions:
-      - CreateNamespace=false
+apiVersion: argoproj.io/v1alpha1 # Versión de la API de Argo CD que define este recurso
+kind: Application # Indica que este manifiesto crea una Application de Argo CD
+metadata: # Metadatos de identificación del objeto Application en el clúster
+  name: clinica-test # Nombre con el que se identifica y gestiona la aplicación en Argo CD
+  namespace: argocd # Namespace donde reside el objeto Application (donde está Argo CD)
+spec: # Especificación deseada de la aplicación y su comportamiento de sincronización
+  project: clinica # AppProject al que pertenece; restringe repositorios, destinos y recursos permitidos
+  source: # Repositorio y ruta en Git de donde Argo CD obtiene los manifiestos de Kubernetes
+    repoURL: https://github.com/jcruces-dev/clinica-k8s-infrastructure.git # URL del repositorio Git
+    targetRevision: main # Rama, tag o commit de Git que Argo CD toma como estado deseado
+    path: Test # Carpeta del repositorio (con T mayúscula) donde están los manifiestos de pruebas
+    directory: # Opciones aplicadas cuando Argo CD trata path como un directorio YAML
+      recurse: true # Lee manifiestos también dentro de las subcarpetas de Test (00-init, backend, etc.)
+      exclude: "gateway/**" # Ignora la carpeta gateway y todo su contenido (heredado de bare-metal)
+  destination: # Clúster y namespace de Kubernetes donde se desplegarán los recursos
+    server: https://kubernetes.default.svc # API server del clúster local donde está desplegado Argo CD
+    namespace: test # Namespace de destino (en minúscula) donde se aplicarán los recursos de prueba
+  syncPolicy: # Reglas que determinan cómo y cuándo Argo CD sincroniza Git con el clúster
+    automated: # Activa la sincronización automática cuando detecta cambios en main
+      prune: false # No borra del clúster los recursos que elimines del repositorio en Git
+      selfHeal: true # Si alguien altera un recurso directamente en el clúster, Argo CD lo restaura según Git
+    syncOptions: # Opciones adicionales de sincronización pasadas al proceso de sync de Argo CD
+      - CreateNamespace=false # No crea automáticamente el namespace test si no existe previamente en el clúster
