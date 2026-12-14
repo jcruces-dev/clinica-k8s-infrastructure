@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: clinica
+  namespace: argocd
+spec:
+  description: Proyecto GitOps para el sistema clinico en Kubernetes
+  sourceRepos:
+    - https://github.com/jcrucesb/clinica-k8s-infrastructure.git
+  destinations:
+    - namespace: dev
+      server: https://kubernetes.default.svc
+    - namespace: test
+      server: https://kubernetes.default.svc
+    - namespace: prod
+      server: https://kubernetes.default.svc
+    - namespace: "*"
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+    - group: cilium.io
+      kind: "*"
+    - group: cert-manager.io
+      kind: ClusterIssuer
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
