@@ -1,28 +1,51 @@
+# Versión de la API de Argo CD para recursos de tipo AppProject
 apiVersion: argoproj.io/v1alpha1
+# Define que este recurso es un proyecto de Argo CD (agrupa y restringe aplicaciones)
 kind: AppProject
 metadata:
+  # Nombre del proyecto; las Application deben referenciar "project: clinica"
   name: clinica
+  # Namespace donde vive este recurso AppProject (donde está instalado Argo CD)
   namespace: argocd
 spec:
+  # Descripción legible del propósito del proyecto en la UI y CLI de Argo CD
   description: Proyecto GitOps para el sistema clinico en Kubernetes
+
+  # Lista de repositorios Git permitidos como origen para las Application de este proyecto
   sourceRepos:
+    # Solo se aceptan manifiestos desde este repositorio de la organización jcruces-dev
     - https://github.com/jcruces-dev/clinica-k8s-infrastructure.git
+
+  # Lista de destinos (clúster y namespace) donde las Application pueden desplegar recursos
   destinations:
+    # Permite desplegar en el namespace "dev" del clúster local donde corre Argo CD
     - namespace: dev
       server: https://kubernetes.default.svc
+    # Permite desplegar en el namespace "test" del clúster local
     - namespace: test
       server: https://kubernetes.default.svc
+    # Permite desplegar en el namespace "prod" del clúster local
     - namespace: prod
       server: https://kubernetes.default.svc
+    # Permite desplegar en cualquier namespace ("*") del clúster local (útil para recursos a nivel de clúster)
     - namespace: "*"
       server: https://kubernetes.default.svc
+
+  # Lista blanca de recursos a nivel de clúster (no pertenecen a un único namespace) permitidos
   clusterResourceWhitelist:
+    # group: "" indica el grupo core de Kubernetes; permite crear/gestionar Namespaces
     - group: ""
       kind: Namespace
+    # Permite cualquier recurso (*) del grupo de red/seguridad cilium.io
     - group: cilium.io
       kind: "*"
+    # Permite gestionar objetos ClusterIssuer de cert-manager para certificados TLS
     - group: cert-manager.io
       kind: ClusterIssuer
+
+  # Lista blanca de recursos con alcance de namespace permitidos dentro de los destinos autorizados
   namespaceResourceWhitelist:
+    # Permite cualquier grupo de API y cualquier tipo de recurso dentro de los namespaces permitidos
     - group: "*"
       kind: "*"
+
