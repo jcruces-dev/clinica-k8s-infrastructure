@@ -1,22 +1,24 @@
-# Versión de la API de Argo CD para recursos de tipo AppProject
+# Versión de la API de Argo CD que define un recurso de tipo AppProject
 apiVersion: argoproj.io/v1alpha1
-# Define que este recurso es un proyecto de Argo CD (agrupa y restringe aplicaciones)
+# Tipo de recurso: AppProject agrupa aplicaciones y define reglas de seguridad/permisos
 kind: AppProject
+# Metadatos que identifican y ubican este proyecto dentro del clúster
 metadata:
-  # Nombre del proyecto; las Application deben referenciar "project: clinica"
+  # Nombre del proyecto; las Application deben indicar "project: clinica" para pertenecer aquí
   name: clinica
-  # Namespace donde vive este recurso AppProject (donde está instalado Argo CD)
+  # Namespace donde se crea este AppProject (el mismo donde está instalado Argo CD)
   namespace: argocd
+# Especificación de las reglas, orígenes, destinos y permisos del proyecto
 spec:
-  # Descripción legible del propósito del proyecto en la UI y CLI de Argo CD
+  # Texto descriptivo para identificar el propósito del proyecto en la UI o CLI
   description: Proyecto GitOps para el sistema clinico en Kubernetes
 
-  # Lista de repositorios Git permitidos como origen para las Application de este proyecto
+  # Lista de repositorios Git autorizados como origen de manifiestos para este proyecto
   sourceRepos:
-    # Solo se aceptan manifiestos desde este repositorio de la organización jcruces-dev
+    # Solo permite leer manifiestos desde este repositorio de GitHub
     - https://github.com/jcruces-dev/clinica-k8s-infrastructure.git
 
-  # Lista de destinos (clúster y namespace) donde las Application pueden desplegar recursos
+  # Lista de destinos (namespace y servidor de Kubernetes) donde se permite desplegar
   destinations:
     # Permite desplegar en el namespace "dev" del clúster local donde corre Argo CD
     - namespace: dev
@@ -27,25 +29,21 @@ spec:
     # Permite desplegar en el namespace "prod" del clúster local
     - namespace: prod
       server: https://kubernetes.default.svc
-    # Permite desplegar en cualquier namespace ("*") del clúster local (útil para recursos a nivel de clúster)
+    # Permite desplegar en cualquier namespace ("*") del clúster local (útil para recursos globales)
     - namespace: "*"
       server: https://kubernetes.default.svc
 
-  # Lista blanca de recursos a nivel de clúster (no pertenecen a un único namespace) permitidos
+  # Lista blanca de recursos a nivel de clúster (sin namespace único) permitidos
   clusterResourceWhitelist:
-    # group: "" indica el grupo core de Kubernetes; permite crear/gestionar Namespaces
+    # Grupo "" (core de Kubernetes) para crear o gestionar objetos Namespace
     - group: ""
       kind: Namespace
-    # Permite cualquier recurso (*) del grupo de red/seguridad cilium.io
-    - group: cilium.io
-      kind: "*"
     # Permite gestionar objetos ClusterIssuer de cert-manager para certificados TLS
     - group: cert-manager.io
       kind: ClusterIssuer
 
-  # Lista blanca de recursos con alcance de namespace permitidos dentro de los destinos autorizados
+  # Lista blanca de recursos con alcance de namespace permitidos en los destinos autorizados
   namespaceResourceWhitelist:
-    # Permite cualquier grupo de API y cualquier tipo de recurso dentro de los namespaces permitidos
+    # Permite cualquier grupo de API ("*") y cualquier tipo de recurso ("*") dentro de namespace
     - group: "*"
       kind: "*"
-
