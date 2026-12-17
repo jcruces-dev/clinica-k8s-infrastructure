@@ -1,0 +1,18 @@
+# Versión de la API de Kubernetes para recursos core estándar (como ConfigMap, Pod o Service).
+apiVersion: v1
+
+# Tipo de recurso de Kubernetes: un ConfigMap guarda pares clave-valor de configuración no sensible.
+kind: ConfigMap
+
+# Metadatos que identifican de forma única este recurso dentro del clúster.
+metadata:
+  # Nombre exacto del ConfigMap que Argo CD lee para parámetros de línea de comandos/arranque del servidor.
+  name: argocd-cmd-params-cm
+  # Namespace donde vive este ConfigMap (debe ser 'argocd', donde están desplegados los componentes de Argo CD).
+  namespace: argocd
+
+# Bloque donde se definen los parámetros de configuración en formato clave: valor (texto).
+data:
+  # Indica a argocd-server que corra en modo inseguro/sin TLS propio (HTTP plano en el puerto 8080),
+  # útil cuando el TLS lo maneja un Gateway/Ingress externo o en entornos de prueba como 'test'.
+  server.insecure: "true"
